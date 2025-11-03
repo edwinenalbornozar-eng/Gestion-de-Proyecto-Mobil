@@ -21,37 +21,40 @@ export default function TicketTable() {
     <div className="bg-white p-6 rounded-xl shadow border border-gray-200">
       <h2 className="text-lg font-bold text-gray-900 mb-4">Lista de Tickets</h2>
 
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-left text-gray-500 border-b border-gray-200">
-            <th className="pb-3">ID</th>
-            <th className="pb-3">Título</th>
-            <th className="pb-3">Asignado</th>
-            <th className="pb-3">Prioridad</th>
-            <th className="pb-3">Estado</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {tickets.map((t) => (
-            <tr key={t.id} className="border-b last:border-none">
-              <td className="py-3 font-medium text-gray-800">{t.id}</td>
-              <td className="py-3">{t.title}</td>
-              <td className="py-3">{t.assignee}</td>
-              <td className={`py-3 font-semibold ${priorityColors[t.priority]}`}>
-                {t.priority}
-              </td>
-              <td className="py-3">
-                <span
-                  className={`px-2 py-1 rounded-lg text-xs border ${badge(t.status)}`}
-                >
-                  {t.status}
-                </span>
-              </td>
+      {/* ✅ Scroll horizontal para móvil */}
+      <div className="overflow-x-auto">
+        <table className="min-w-[600px] w-full text-sm">
+          <thead>
+            <tr className="text-left text-gray-500 border-b border-gray-200">
+              <th className="pb-3">ID</th>
+              <th className="pb-3">Título</th>
+              <th className="pb-3">Asignado</th>
+              <th className="pb-3">Prioridad</th>
+              <th className="pb-3">Estado</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {tickets.map((t) => (
+              <tr key={t.id} className="border-b last:border-none">
+                <td className="py-3 font-medium text-gray-800">{t.id}</td>
+                <td className="py-3">{t.title}</td>
+                <td className="py-3">{t.assignee}</td>
+                <td className={`py-3 font-semibold ${priorityColors[t.priority]}`}>
+                  {t.priority}
+                </td>
+                <td className="py-3">
+                  <span
+                    className={`px-2 py-1 rounded-lg text-xs border ${badge(t.status)}`}
+                  >
+                    {t.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
